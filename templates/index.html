@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Clasificador de Alimentos IA</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    width:700px;
+    max-width:100%;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+    color:#0f172a;
+}
+
+.subtitulo{
+    text-align:center;
+    color:gray;
+    margin-bottom:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.campo{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input{
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:15px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.resultado{
+    margin-top:25px;
+    background:#f1f5f9;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.resultado h2{
+    color:#16a34a;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🍎 Clasificador de Alimentos IA</h1>
+
+<p class="subtitulo">
+Predicción automática mediante Machine Learning
+</p>
+
+<form action="/predecir" method="POST">
+
+<div class="grid">
+
+<div class="campo">
+<label>Color R</label>
+<input type="number" name="r" required>
+</div>
+
+<div class="campo">
+<label>Color G</label>
+<input type="number" name="g" required>
+</div>
+
+<div class="campo">
+<label>Color B</label>
+<input type="number" name="b" required>
+</div>
+
+<div class="campo">
+<label>Textura</label>
+<input type="number" step="0.01" name="textura" required>
+</div>
+
+<div class="campo">
+<label>Brillo</label>
+<input type="number" step="0.01" name="brillo" required>
+</div>
+
+<div class="campo">
+<label>Redondez</label>
+<input type="number" step="0.01" name="redondez" required>
+</div>
+
+</div>
+
+<button type="submit">
+🔍 Clasificar Alimento
+</button>
+
+</form>
+
+{% if resultado %}
+
+<div class="resultado">
+
+<h3>Resultado de la Predicción</h3>
+
+<h2>
+{{ resultado.upper() }}
+</h2>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
